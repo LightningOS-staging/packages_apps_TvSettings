@@ -47,11 +47,7 @@ android_library {
         "TvSettingsAPI",
         "androidx.lifecycle_lifecycle-runtime-ktx",
         "androidx.core_core-ktx",
-        "LineagePreferenceLib",
-        "org.lineageos.platform.internal",
-    ],
-    libs: [
-        "com.android.libraries.tv.tvsystem.stubs.system",
+        "tvsettings_flags_lib",
     ],
 }
 
@@ -157,6 +153,10 @@ android_app {
     },
     srcs: [
         ":TvSettingsSrc",
+        "Settings/src-stub/**/*.java",
+    ],
+    exclude_srcs: [
+        "Settings/src/com/android/tv/settings/TvSuggestionControllerMixinCompat.java",
     ],
     kotlin_lang_version: "1.9",
     aidl: {
@@ -167,7 +167,10 @@ android_app {
         "Settings/res",
         "Settings/res-twopanel",
     ],
-    overrides: ["TvSettings"],
+    overrides: [
+        "TvSettings",
+        "SettingsIntelligence",
+    ],
     defaults: ["SettingsLibDefaults"],
     platform_apis: true,
     certificate: "platform",
@@ -205,6 +208,10 @@ android_app {
     ],
     srcs: [
         ":TvSettingsSrc",
+        "Settings/src-stub/**/*.java",
+    ],
+    exclude_srcs: [
+        "Settings/src/com/android/tv/settings/TvSuggestionControllerMixinCompat.java",
     ],
     kotlin_lang_version: "1.9",
     aidl: {
